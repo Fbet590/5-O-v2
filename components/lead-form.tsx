@@ -442,8 +442,9 @@ export function LeadForm() {
         if (typeof window !== "undefined" && typeof window.fbq === "function") {
           window.fbq("track", "Lead", {
             content_name: formData.projectTypes.join(", "),
-            value: formData.budget,
-            currency: "USD",
+            ...(Number.isFinite(Number(formData.budget)) && Number(formData.budget) > 0
+              ? { value: Number(formData.budget), currency: "USD" }
+              : {}),
           })
         }
       }
