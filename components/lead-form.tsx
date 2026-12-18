@@ -105,7 +105,7 @@ function StepNewBuild({
           Is your home a new build?
         </h3>
       </div>
-      <div className="grid grid-cols-3 gap-3">
+      <div className="flex flex-col gap-3">
         {[
           { value: "yes", label: "Yes", emoji: "✓", desc: "RECENTLY BUILT -  Just a Blank Slate" },
           { value: "in-progress", label: "Yes", emoji: "✓", desc: "NOT BUILT YET - \nIn Process of Being Built" },
@@ -116,7 +116,7 @@ function StepNewBuild({
             type="button"
             onClick={() => handleSelect(option.value)}
             className={cn(
-              "group relative flex flex-col items-center justify-center gap-3 rounded-2xl border-2 p-6 text-center transition-all duration-200 hover:scale-[1.02] hover:shadow-md",
+              "group relative flex w-full flex-row items-center gap-4 rounded-2xl border-2 p-4 pr-10 text-left transition-all duration-200 hover:scale-[1.02] hover:shadow-md sm:p-5 sm:pr-12",
               formData.isNewBuild === option.value
                 ? "border-primary bg-primary text-primary-foreground shadow-md scale-[1.02]"
                 : "border-border bg-card text-foreground hover:border-primary/50"
@@ -124,7 +124,7 @@ function StepNewBuild({
           >
             <span
               className={cn(
-                "flex h-12 w-12 items-center justify-center rounded-[24px] text-2xl font-bold transition-colors",
+                "flex h-12 w-12 shrink-0 items-center justify-center rounded-[24px] text-2xl font-bold transition-colors",
                 formData.isNewBuild === option.value
                   ? "bg-primary-foreground/20 text-primary-foreground"
                   : "bg-secondary text-primary"
