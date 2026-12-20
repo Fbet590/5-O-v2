@@ -410,7 +410,19 @@ export function LeadForm() {
     if (step < TOTAL_STEPS - 1) {
       changeStep(step + 1, "forward")
     } else {
+      if (isSubmitting) return
       setIsSubmitting(true)
+
+      // Fire before any network await so a slow webhook or page unload can't drop the conversion.
+      if (typeof window !== "undefined" && typeof window.fbq === "function") {
+        window.fbq("track", "Lead", {
+          content_name: formData.projectTypes.join(", "),
+          ...(Number.isFinite(Number(formData.budget)) && Number(formData.budget) > 0
+            ? { value: Number(formData.budget), currency: "USD" }
+            : {}),
+        })
+      }
+
       const isQualified = formData.isNewBuild === "yes"
 
       if (isQualified) {
@@ -438,15 +450,6 @@ export function LeadForm() {
             body: JSON.stringify(payload),
           }),
         ])
-
-        if (typeof window !== "undefined" && typeof window.fbq === "function") {
-          window.fbq("track", "Lead", {
-            content_name: formData.projectTypes.join(", "),
-            ...(Number.isFinite(Number(formData.budget)) && Number(formData.budget) > 0
-              ? { value: Number(formData.budget), currency: "USD" }
-              : {}),
-          })
-        }
       }
 
       setIsSubmitting(false)
